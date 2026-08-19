@@ -1,0 +1,62 @@
+{
+  "name": "@gabrielmsaraiva/cart-state-engine",
+  "version": "0.1.0",
+  "description": "A dependency-free TypeScript state engine for reliable shopping carts.",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "clean": "node --eval \"import('node:fs').then(({ rmSync }) => rmSync('dist', { recursive: true, force: true }))\"",
+    "coverage": "vitest run --coverage",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run lint && npm run typecheck && npm run coverage && npm run build"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GabrielMSaraiva/cart-state-engine.git"
+  },
+  "homepage": "https://github.com/GabrielMSaraiva/cart-state-engine#readme",
+  "bugs": {
+    "url": "https://github.com/GabrielMSaraiva/cart-state-engine/issues"
+  },
+  "keywords": [
+    "cart",
+    "state-management",
+    "typescript",
+    "persistence",
+    "ecommerce"
+  ],
+  "author": "Gabriel Saraiva",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.0",
+    "@vitest/coverage-v8": "^4.1.11",
+    "eslint": "^10.8.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.67.0",
+    "vitest": "^4.1.11"
+  }
+}
